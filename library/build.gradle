@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.library' version '8.1.0'
+    id 'maven-publish'
+}
+
+android {
+    compileSdkVersion 36
+
+    defaultConfig {
+        minSdkVersion 21
+    }
+
+    namespace 'com.github.quang.boardlib'
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    implementation(name: 'boardlib', ext: 'aar')
+}
+
+publishing {
+    publications {
+        release(MavenPublication) {
+            groupId = 'com.github.quang'
+            artifactId = 'boardlib'
+            version = '1.1.35'
+            artifact file('libs/boardlib.aar')
+        }
+    }
+}
